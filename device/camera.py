@@ -5,7 +5,7 @@ from libcamera import controls
 from picamera2 import Picamera2
 
 RESOLUTION = (1536, 864)
-LENS_POSITION = 3.3  # dioptrie = 1 / odległość w m (~30 cm)
+LENS_POSITION = 2.5  # dioptrie = 1 / odległość w m (~30 cm)
 
 
 class Camera:
@@ -13,8 +13,10 @@ class Camera:
 
     def __init__(self):
         self.cam = Picamera2()
-        self.cam.configure(self.cam.create_still_configuration(main={"size": RESOLUTION}))
-        self.cam.set_controls({"AfMode": controls.AfModeEnum.Manual, "LensPosition": LENS_POSITION})
+        self.cam.configure(self.cam.create_still_configuration(
+            main={"size": RESOLUTION}))
+        self.cam.set_controls(
+            {"AfMode": controls.AfModeEnum.Manual, "LensPosition": LENS_POSITION})
         self.cam.start()
         time.sleep(2)  # ustalenie ekspozycji i balansu bieli
 

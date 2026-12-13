@@ -4,3 +4,5 @@ __pycache__/
 .env
 test_cam.jpg
 backend/photos/
+backend/spizarnia.db
+backups/

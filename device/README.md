@@ -7,8 +7,10 @@ Kod uruchamiany na Raspberry Pi Zero 2 WH (`spizarnia.local`).
 Z terminala WSL:
 
 ```bash
-ssh paula@spizarnia.local
+ssh -R 8000:localhost:8000 paula@spizarnia.local
 ```
+
+`-R` tworzy tunel: `localhost:8000` na Pi prowadzi do backendu w WSL. Działa, dopóki trwa sesja SSH.
 
 Wyłączanie: `sudo shutdown now`.
 
@@ -37,10 +39,10 @@ git clone --filter=blob:none --sparse https://github.com/Chopparini/smart-spizar
 cd smart-spizarnia
 git sparse-checkout set device
 sudo apt install -y python3-smbus2 python3-requests python3-dotenv
-cp device/.env.example device/.env   # wpisać IP PC
+cp device/.env.example device/.env
 ```
 
-Aktualizacja i uruchomienie (backend na PC musi działać):
+Aktualizacja i uruchomienie (backend na PC musi działać, sesja SSH z tunelem):
 
 ```bash
 cd ~/smart-spizarnia && git pull
