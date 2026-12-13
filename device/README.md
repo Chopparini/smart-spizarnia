@@ -29,6 +29,27 @@ scp paula@spizarnia.local:test.jpg docs/
 
 ## Kod na Pi
 
+Pierwsze pobranie (tylko `device/`, bez reszty repo):
+
+```bash
+cd ~
+git clone --filter=blob:none --sparse https://github.com/Chopparini/smart-spizarnia.git smart-spizarnia
+cd smart-spizarnia
+git sparse-checkout set device
+```
+
+Aktualizacja i uruchomienie:
+
 ```bash
 cd ~/smart-spizarnia && git pull
+python3 device/events.py
 ```
+
+## Waga
+
+```bash
+python3 device/scale.py          # ciągły odczyt masy
+python3 device/scale.py --tare   # zerowanie, deska musi być pusta
+```
+
+Przy dziwnych odczytach (np. masa maleje po położeniu przedmiotu): restart Pi z odłączeniem zasilania.

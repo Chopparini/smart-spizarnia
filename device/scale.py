@@ -26,7 +26,18 @@ class Scale:
 
 
 if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--tare", action="store_true",
+                        help="wyzeruj wagę (deska musi być pusta)")
+    args = parser.parse_args()
+
     scale = Scale()
+    if args.tare:
+        scale.tare()
+        print(f"Tara OK, odczyt: {scale.read():.1f} g")
+        raise SystemExit
     try:
         while True:
             print(f"{scale.read():8.1f} g")
