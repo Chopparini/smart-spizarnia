@@ -36,13 +36,16 @@ cd ~
 git clone --filter=blob:none --sparse https://github.com/Chopparini/smart-spizarnia.git smart-spizarnia
 cd smart-spizarnia
 git sparse-checkout set device
+sudo apt install -y python3-smbus2 python3-requests python3-dotenv
+cp device/.env.example device/.env   # wpisać IP PC
 ```
 
-Aktualizacja i uruchomienie:
+Aktualizacja i uruchomienie (backend na PC musi działać):
 
 ```bash
 cd ~/smart-spizarnia && git pull
-python3 device/events.py
+python3 device/main.py      # waga + kamera + wysyłka do backendu
+python3 device/events.py    # same zdarzenia wagi, bez kamery i backendu
 ```
 
 ## Waga
